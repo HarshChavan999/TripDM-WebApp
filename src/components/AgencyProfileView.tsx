@@ -656,7 +656,7 @@ export default function AgencyProfileView({
               {/* Top Right Handwritten Cursive Badge */}
               <div className="hidden md:flex flex-col items-end select-none pointer-events-none transform -rotate-1 pr-2 sm:pr-4">
                 <span className="text-sm sm:text-base lg:text-[17px] font-black text-slate-900 font-serif italic tracking-tight drop-shadow-[0_1px_3px_rgba(255,255,255,0.95)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.15)]">
-                  Explore Destinations with Local Experts
+                  Explore Destinations with Verified Experts
                 </span>
                 <svg className="w-28 h-3.5 text-[#FF5500] stroke-current fill-none stroke-[2.5] mt-0.5 drop-shadow-sm" viewBox="0 0 100 12">
                   <path d="M2 8 Q 50 2, 98 8" />
