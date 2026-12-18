@@ -14,7 +14,7 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
       {/* ─── DESKTOP FOOTER (md and up) ─── */}
       <div className="hidden md:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-4 gap-8">
+          <div className="flex justify-between items-start gap-8">
             {/* Column 1 */}
             <div>
               <h3 className="text-base font-bold mb-4 text-white">Get to Know us</h3>
@@ -97,11 +97,11 @@ export default function Footer({ onNavigate }: FooterProps = {}) {
         {/* Desktop Bottom Bar */}
         <div className="border-t border-[#262626]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div className="grid grid-cols-4 gap-8 items-center">
-              <div className="col-span-2 flex justify-start items-center">
+            <div className="flex items-center justify-between gap-8">
+              <div className="flex justify-start items-center">
                 <img src="/tripdm-logo.png" alt="TripDM Logo" className="h-14 sm:h-16 w-auto object-contain brightness-125" />
               </div>
-              <div className="col-span-2 flex flex-wrap pl-4 sm:pl-8 lg:pl-12 gap-4 text-xs text-gray-400">
+              <div className="flex flex-wrap justify-end gap-6 text-xs text-gray-400">
                 <Link href="/policies/conditions-of-use" className="hover:text-white transition-colors">Condition of Use and Sale</Link>
                 <Link href="/policies/privacy-notice" className="hover:text-white transition-colors">Privacy Notice</Link>
                 <Link href="/policies/internet-based-policy" className="hover:text-white transition-colors">Internet-Based Policy</Link>
