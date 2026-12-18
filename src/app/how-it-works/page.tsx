@@ -115,13 +115,24 @@ export default async function HowItWorksPage() {
   const { listings, agencies } = await getInitialData();
 
   return (
-    <Suspense fallback={<PageLoader text="Loading..." />}>
-      <HomeClient
-        initialListings={listings}
-        initialAgencies={agencies}
-        defaultSection="how-it-works"
-        routeMode="user"
-      />
-    </Suspense>
+    <>
+      <section className="sr-only">
+        <h1>How TripDM Works: Book Directly with Verified Travel Agents</h1>
+        <p>
+          Learn how TripDM connects travelers with multiple verified travel agents in 3 simple steps.
+          First, search your destination and compare curated packages. Second, chat directly with verified
+          travel agencies to customize your itinerary. Third, finalize and book directly with the agency
+          with zero middleman commission.
+        </p>
+      </section>
+      <Suspense fallback={<PageLoader text="Loading..." />}>
+        <HomeClient
+          initialListings={listings}
+          initialAgencies={agencies}
+          defaultSection="how-it-works"
+          routeMode="user"
+        />
+      </Suspense>
+    </>
   );
 }

@@ -1,0 +1,25 @@
+# TripDM
+
+> TripDM (https://tripdm.com) is India's direct-to-agent travel marketplace where travelers discover destinations, compare verified local & regional travel agencies, and chat directly with zero middleman commission.
+
+## Core Pages
+- [Home](https://tripdm.com/): Main marketplace to discover destinations and verified travel agencies.
+- [Destinations](https://tripdm.com/destinations): Browse curated tour packages and itineraries across India and international destinations.
+- [Travel Agents Directory](https://tripdm.com/travel-agents): Connect directly with verified travel agencies.
+- [How It Works](https://tripdm.com/how-it-works): 3-step guide to planning and booking directly with agencies.
+- [Travel Blog](https://tripdm.com/blog): In-depth travel guides, itineraries, cost breakdowns, and destination tips.
+- [Contact Us](https://tripdm.com/contact-us): Official support and agency partnership inquiries (tripdm26@gmail.com).
+
+## Popular Destination Travel Agent Hubs
+- [Kashmir Travel Agents](https://tripdm.com/travel-agents/kashmir)
+- [Himachal Travel Agents](https://tripdm.com/travel-agents/himachal)
+- [Uttarakhand Travel Agents](https://tripdm.com/travel-agents/uttarakhand)
+- [Kerala Travel Agents](https://tripdm.com/travel-agents/kerala)
+- [Goa Travel Agents](https://tripdm.com/travel-agents/goa)
+- [Rajasthan Travel Agents](https://tripdm.com/travel-agents/rajasthan)
+- [Ladakh Travel Agents](https://tripdm.com/travel-agents/ladakh)
+- [Andaman Travel Agents](https://tripdm.com/travel-agents/andaman)
+- [Gujarat Travel Agents](https://tripdm.com/travel-agents/gujarat)
+
+## Sitemap
+- https://tripdm.com/sitemap.xml

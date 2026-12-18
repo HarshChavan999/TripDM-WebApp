@@ -16,6 +16,19 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true
   },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=63072000; includeSubDomains; preload',
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
