@@ -30,13 +30,23 @@ export default async function TravelAgentsPage() {
   });
 
   return (
-    <Suspense fallback={<PageLoader text="Loading travel agents..." />}>
-      <HomeClient
-        initialListings={listings}
-        initialAgencies={agencies}
-        defaultSection="agents"
-        routeMode="user"
-      />
-    </Suspense>
+    <>
+      <section className="sr-only">
+        <h1>Verified Travel Agents &amp; Tour Operators Directory</h1>
+        <p>
+          Discover and connect directly with verified travel agents across India and worldwide on TripDM.
+          Compare multiple local and regional travel experts, chat directly to customize your itinerary,
+          negotiate pricing, and book your holiday package with zero middleman commission.
+        </p>
+      </section>
+      <Suspense fallback={<PageLoader text="Loading travel agents..." />}>
+        <HomeClient
+          initialListings={listings}
+          initialAgencies={agencies}
+          defaultSection="agents"
+          routeMode="user"
+        />
+      </Suspense>
+    </>
   );
 }

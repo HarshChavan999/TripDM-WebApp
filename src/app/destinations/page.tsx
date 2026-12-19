@@ -30,8 +30,19 @@ export default async function DestinationsPage() {
   });
 
   return (
-    <Suspense fallback={<PageLoader text="Loading destinations..." />}>
-      <HomeClient initialListings={listings} defaultSection="destinations" routeMode="user" />
-    </Suspense>
+    <>
+      <section className="sr-only">
+        <h1>Explore Popular Travel Destinations &amp; Tour Packages</h1>
+        <p>
+          Browse curated domestic and international travel destinations, holiday packages, and custom itineraries
+          crafted by verified travel agents on TripDM. Compare trip options for Kashmir, Himachal Pradesh,
+          Uttarakhand, Kerala, Goa, Rajasthan, Ladakh, Andaman, and more, and connect directly with local experts
+          with zero middleman commission.
+        </p>
+      </section>
+      <Suspense fallback={<PageLoader text="Loading destinations..." />}>
+        <HomeClient initialListings={listings} defaultSection="destinations" routeMode="user" />
+      </Suspense>
+    </>
   );
 }

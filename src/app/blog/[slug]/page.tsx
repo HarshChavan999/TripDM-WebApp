@@ -372,12 +372,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
   if (!blog || !blog.published) return { title: 'Blog Not Found | TripDM', robots: { index: false, follow: false } };
-  const title = blog.metaTitle || blog.title;
+  const rawTitle = (blog.metaTitle || blog.title || '').trim();
+  const title =
+    rawTitle.length <= 51
+      ? `${rawTitle} | TripDM`
+      : rawTitle.length <= 60
+        ? rawTitle
+        : `${rawTitle.slice(0, 57).replace(/\s+\S*$/, '')}...`;
   const description = blog.metaDescription || blog.excerpt;
   const image = getBlogCoverImage(blog);
   const canonicalSlug = (blog.slug || slug).trim();
   return {
-    title: `${title} | TripDM Travel Field Report`,
+    title,
     description,
     keywords: [...(blog.tags || []), 'travel', 'TripDM', blog.category].filter(Boolean),
     authors: [{ name: blog.author }],
@@ -2407,7 +2413,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {/* STICKY READER BAR (SLIDES DOWN ON SCROLL) */}
       <header className="sticky-reader-bar" id="sticky-reader-bar" suppressHydrationWarning>
         <div className="srb-left">
-          <Link href="/">
+          <Link href="/" aria-label="TripDM Home">
             <img src="/tripdm-logo.png" alt="TripDM" className="srb-logo" />
           </Link>
           <div className="srb-divider" />
@@ -2424,7 +2430,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {/* PRIMARY TOP NAV */}
         <nav className="bp-nav">
           <div className="bp-nav-inner">
-            <Link href="/" className="bp-brand">
+            <Link href="/" className="bp-brand" aria-label="TripDM Home">
               <img src="/tripdm-logo.png" alt="TripDM" style={{ height: 54, width: 'auto', objectFit: 'contain' }} />
             </Link>
             <div className="bp-nav-right">

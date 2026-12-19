@@ -200,13 +200,22 @@ async function fetchActiveDestinationAgentUrls(baseUrl: string): Promise<Metadat
         const fields = item.document.fields;
         const stateName = fields.stateName?.stringValue;
         const countryName = fields.countryName?.stringValue;
-        if (stateName && stateName.trim().length > 2) {
-          const clean = stateName.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
-          if (clean && !['india', 'unknown'].includes(clean)) knownActiveDestinations.add(clean);
-        }
-        if (countryName && countryName.trim().length > 2 && countryName.toLowerCase() !== 'india') {
-          const clean = countryName.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
-          if (clean) knownActiveDestinations.add(clean);
+        const rawValues = [
+          ...(stateName ? stateName.split(/[,&/|]+/) : []),
+          ...(countryName && countryName.toLowerCase() !== 'india' ? countryName.split(/[,&/|]+/) : []),
+        ];
+        for (const raw of rawValues) {
+          const trimmed = raw.trim();
+          if (trimmed.length <= 2) continue;
+          const clean = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+          if (
+            clean &&
+            clean.length <= 32 &&
+            clean.split('-').length <= 3 &&
+            !['india', 'unknown', 'all', 'other'].includes(clean)
+          ) {
+            knownActiveDestinations.add(clean);
+          }
         }
       }
     }
@@ -265,6 +274,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/contact-us`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
     },
     {
       url: `${baseUrl}/policies/about`,

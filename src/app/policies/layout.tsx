@@ -552,6 +552,7 @@ export default function PoliciesLayout({ children }: { children: React.ReactNode
       </header>
 
       {/* Top Policy Navigation Tabs Bar */}
+      {pathname?.replace(/\/$/, '') !== '/contact-us' && (
       <div className="border-b border-slate-200 bg-white sticky top-16 md:top-[70px] z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex space-x-10 overflow-x-auto hide-scrollbar" aria-label="Tabs">
@@ -577,6 +578,7 @@ export default function PoliciesLayout({ children }: { children: React.ReactNode
           </nav>
         </div>
       </div>
+      )}
 
       {/* Page Content */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 flex-1 w-full">
